@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="weatherCheck" Language="1033" Version="1.0.0.0" Manufacturer="DaleBent" UpgradeCode="24354f79-3184-41a0-87b9-381b152b0c83">
+		<Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" />
+
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate EmbedCab="yes" />
+
+		<Feature Id="ProductFeature" Title="wixDeployment" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+		</Feature>
+	</Product>
+
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFilesFolder">
+				<Directory Id="INSTALLFOLDER" Name="weatherCheck" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+			<Component Id="mainApp" Guid="B263AE06-783B-482C-A07A-1EB1A3FB137A">
+				<File Id="deploymentTask1_3.exe" Name="deploymentTask1_3.exe"
+					  Source="$(var.deploymentTask1_3.TargetDir)deploymentTask1_3.exe" />
+			</Component>
+			<Component Id="DepsFile" Guid="9628BAFF-6683-44EC-A0AD-8C9598EA710B">
+				<File Id="deploymentTask1_3.deps.json" Name="deploymentTask1_3.deps.json"
+					  Source="$(var.deploymentTask1_3.TargetDir)deploymentTask1_3.deps.json" />
+			</Component>
+			<Component Id="RuntimeConfig" Guid="A8843CF6-5A69-4229-9DAF-EEC93D893255">
+				<File Id="deploymentTask1_3.runtimeconfig.json" Name="deploymentTask1_3.runtimeconfig.json"
+					  Source="$(var.deploymentTask1_3.TargetDir)deploymentTask1_3.runtimeconfig.json" />
+			</Component>
+		</ComponentGroup>
+	</Fragment>
+</Wix>
